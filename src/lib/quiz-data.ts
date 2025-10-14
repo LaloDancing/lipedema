@@ -139,13 +139,22 @@ export const quizPhases: { [key: number]: QuizPhaseData } = {
   },
   11: {
     type: 'question',
+    question: '¿Quieres acceder a un plan para reducir la hinchazón y la inflamación causadas por el lipedema en 14 días?',
+    subText: 'En tan solo 14 días, podrás empezar a ver cómo disminuye la hinchazón y cómo tus medidas se reducen, sin dolor, medicamentos ni cirugía.',
+    options: [
+      { value: 'yes', label: 'Sí, quiero acceder al plan' },
+      { value: 'no', label: 'No, gracias' },
+    ],
+  },
+  12: {
+    type: 'question',
     question: '¿Estás lista para dejar atrás la pesadez y el dolor en tus piernas?',
     options: [
       { value: 'yes', label: 'Sí, quiero sentir mis piernas livianas' },
       { value: 'thinking', label: 'Aún lo estoy pensando' },
     ],
   },
-  12: {
+  13: {
     type: 'question',
     question: 'Si existiera un método natural y seguro que elimine la hinchazón sin medicamentos ni drenajes, ¿lo probarías?',
     options: [
@@ -153,7 +162,7 @@ export const quizPhases: { [key: number]: QuizPhaseData } = {
       { value: 'later', label: 'Tal vez más adelante' },
     ],
   },
-  13: {
+  14: {
     type: 'social_proof',
     testimonials: [
       '“En una semana ya veía mis piernas más livianas.” – Paula, 41 años',
@@ -162,7 +171,7 @@ export const quizPhases: { [key: number]: QuizPhaseData } = {
     ],
     buttonText: 'Continuar',
   },
-  14: {
+  15: {
     type: 'final',
     cards: [
       {

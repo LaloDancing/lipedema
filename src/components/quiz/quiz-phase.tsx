@@ -71,7 +71,8 @@ export function QuizPhase({ step, onNext, onStart }: QuizPhaseProps) {
       case 'question':
         return (
           <div className="flex flex-col items-center text-center max-w-lg mx-auto">
-            <h1 className="text-xl md:text-3xl font-bold mb-8">{phaseData.question}</h1>
+            <h1 className="text-xl md:text-3xl font-bold mb-4">{phaseData.question}</h1>
+            {phaseData.subText && <p className="text-base md:text-lg mb-8 text-foreground/80">{phaseData.subText}</p>}
             {phaseData.subQuestion && <h2 className="text-lg md:text-xl font-bold mb-6">{phaseData.subQuestion}</h2>}
             <RadioGroup onValueChange={setSelectedOption} value={selectedOption ?? ""} className="w-full space-y-3 md:space-y-4 mb-8">
               {phaseData.options?.map((option) => (
