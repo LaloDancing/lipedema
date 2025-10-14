@@ -19,7 +19,6 @@ type FinalCard = {
 type RiskFactor = {
     label: string;
     value: number;
-    color: string;
 }
 
 type QuizPhaseData = {
@@ -99,8 +98,8 @@ export const quizPhases: { [key: number]: QuizPhaseData } = {
   },
   7: {
     type: 'video',
-    videoUrl: 'https://player.vimeo.com/video/1127034270?badge=0&autopause=0&player_id=0&app_id=58479',
-    text: '“El Método Piernas Ligeras combina nutrición, hierbas naturales y ejercicios suaves para drenar líquidos y reducir la inflamación. En solo 14 días, cientos de mujeres notaron piernas más livianas, firmes y deshinchadas.”',
+    videoUrl: 'https://player.vimeo.com/video/1127034157?badge=0&autopause=0&player_id=0&app_id=58479',
+    text: '“Soy la Dra. Camila Navarro, especialista en desinflamación. Muchas mujeres viven con piernas hinchadas sin saber la causa. Realiza este pequeño test y descubre tu nivel de inflamación y cómo eliminarlo de manera natural.”',
     buttonText: 'Continuar',
   },
   8: {
@@ -133,18 +132,17 @@ export const quizPhases: { [key: number]: QuizPhaseData } = {
   },
   10: {
     type: 'video',
-    videoUrl: 'https://player.vimeo.com/video/1127034157?badge=0&autopause=0&player_id=0&app_id=58479',
-    text: '“Soy la Dra. Camila Navarro, especialista en desinflamación. Muchas mujeres viven con piernas hinchadas sin saber la causa. Realiza este pequeño test y descubre tu nivel de inflamación y cómo eliminarlo de manera natural.”',
+    videoUrl: 'https://player.vimeo.com/video/1127034270?badge=0&autopause=0&player_id=0&app_id=58479',
+    text: '“El Método Piernas Ligeras combina nutrición, hierbas naturales y ejercicios suaves para drenar líquidos y reducir la inflamación. En solo 14 días, cientos de mujeres notaron piernas más livianas, firmes y deshinchadas.”',
     buttonText: 'Continuar',
   },
   11: {
     type: 'question',
-    question: 'Si pudieras ver resultados visibles en 14 días, ¿qué sería lo que más te motivaría?',
+    question: '¿Quieres acceder a un plan para reducir la hinchazón y la inflamación causadas por el lipedema en 14 días?',
+    subText: 'En tan solo 14 días, podrás empezar a ver cómo disminuye la hinchazón y cómo tus medidas se reducen, sin dolor, medicamentos ni cirugía.',
     options: [
-      { value: 'lighter', label: 'Sentirme más liviana y cómoda' },
-      { value: 'clothes', label: 'Poder usar mi ropa favorita' },
-      { value: 'avoid_treatments', label: 'Evitar tratamientos caros' },
-      { value: 'confidence', label: 'Recuperar mi confianza' },
+      { value: 'yes', label: 'Sí, quiero acceder al plan' },
+      { value: 'no', label: 'No, gracias' },
     ],
   },
   12: {
@@ -161,19 +159,21 @@ export const quizPhases: { [key: number]: QuizPhaseData } = {
     imageAlt: 'Piernas con lipedema avanzado',
     buttonText: 'Entendido, quiero solucionarlo',
     riskFactors: [
-        { label: 'Retención de Líquidos', value: 85, color: 'bg-yellow-500' },
-        { label: 'Problemas Circulatorios', value: 78, color: 'bg-orange-500' },
-        { label: 'Riesgo de Lipedema', value: 95, color: 'bg-red-600' }
+        { label: 'Retención de Líquidos', value: 85 },
+        { label: 'Inflamación Crónica', value: 92 },
+        { label: 'Problemas Circulatorios', value: 78 },
+        { label: 'Riesgo de Lipedema', value: 95 }
     ]
   },
   14: {
-    type: 'question',
-    question: '¿Quieres acceder a un plan para reducir la hinchazón y la inflamación causadas por el lipedema en 14 días?',
-    subText: 'En tan solo 14 días, podrás empezar a ver cómo disminuye la hinchazón y cómo tus medidas se reducen, sin dolor, medicamentos ni cirugía.',
-    options: [
-      { value: 'yes', label: 'Sí, quiero acceder al plan' },
-      { value: 'no', label: 'No, gracias' },
+    type: 'social_proof',
+    testimonials: [
+      '“En una semana ya veía mis piernas más livianas.” – Paula, 41 años',
+      '“Desapareció la hinchazón en dos semanas.” – María José, 39 años',
+      '“Volví a usar shorts sin miedo.” – Carla, 45 años',
+      '“Los resultados hablan por sí solos, estoy feliz.” – Sofia, 35 años',
     ],
+    buttonText: '¡Sí, quiero ver los mismos resultados!',
   },
   15: {
     type: 'question',
