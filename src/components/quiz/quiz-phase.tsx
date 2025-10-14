@@ -149,7 +149,9 @@ export function QuizPhase({ step, onNext, onStart }: QuizPhaseProps) {
       case 'video':
         return (
           <div className="flex flex-col items-center text-center max-w-lg mx-auto">
-            <p className="text-sm text-muted-foreground mb-2">Haz clic en el botón de play para ver el video</p>
+             <Card className="w-full bg-primary/10 border-primary/20 p-3 rounded-lg mb-6 shadow-md">
+                <p className="text-base font-semibold text-primary-foreground/90">Haz clic en el botón de play para ver el video</p>
+              </Card>
             {phaseData.videoUrl && (
                 <div className="w-full max-w-md mx-auto aspect-square mb-6 overflow-hidden rounded-lg shadow-2xl">
                     <iframe src={phaseData.videoUrl} frameBorder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerPolicy="strict-origin-when-cross-origin" className="w-full h-full"></iframe>
@@ -266,6 +268,8 @@ export function QuizPhase({ step, onNext, onStart }: QuizPhaseProps) {
 
   return <div className="w-full">{renderContent()}</div>;
 }
+
+    
 
     
 
