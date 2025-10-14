@@ -5,7 +5,7 @@ import { QuizPhase } from '@/components/quiz/quiz-phase';
 
 export default function Home() {
   const [step, setStep] = useState(1);
-  const totalSteps = 15;
+  const totalSteps = 18;
 
   const handleNextStep = () => {
     if (step < totalSteps) {

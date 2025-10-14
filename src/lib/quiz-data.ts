@@ -69,12 +69,41 @@ export const quizPhases: { [key: number]: QuizPhaseData } = {
     ],
   },
   4: {
-    type: 'video',
-    videoUrl: 'https://player.vimeo.com/video/1127034270?badge=0&autopause=0&player_id=0&app_id=58479',
-    text: '“Soy la Dra. Camila Navarro, especialista en desinflamación. Muchas mujeres viven con piernas hinchadas sin saber la causa. Realiza este pequeño test y descubre tu nivel de inflamación y cómo eliminarlo de manera natural.”',
-    buttonText: 'Continuar',
+    type: 'question',
+    question: '¿Sientes que la hinchazón o pesadez empeora en ciertos momentos del día (por ejemplo, al final de la tarde o después de estar mucho tiempo de pie)?',
+    options: [
+      { value: 'yes_improves', label: 'Sí, y mejora con el descanso' },
+      { value: 'yes_constant', label: 'Sí, es casi constante' },
+      { value: 'no', label: 'No, no noto cambios' },
+      { value: 'not_sure', label: 'No estoy segura' },
+    ],
   },
   5: {
+    type: 'question',
+    question: '¿Realizas algún tipo de actividad física o movimiento diario (caminar, subir escaleras, ejercicios en casa, etc.)?',
+    options: [
+        { value: 'very_active', label: 'Sí, soy muy activa' },
+        { value: 'moderately_active', label: 'Hago algo de ejercicio' },
+        { value: 'sedentary', label: 'No, soy bastante sedentaria' },
+        { value: 'sometimes_active', label: 'A veces, pero no con regularidad' },
+    ],
+  },
+  6: {
+    type: 'question',
+    question: '¿Tienes antecedentes familiares de mala circulación, várices o retención de líquidos?',
+    options: [
+        { value: 'yes', label: 'Sí, en mi familia es común' },
+        { value: 'no', label: 'No, que yo sepa' },
+        { value: 'not_sure', label: 'No estoy segura' },
+    ],
+  },
+  7: {
+    type: 'video',
+    videoUrl: 'https://player.vimeo.com/video/1127034157?badge=0&autopause=0&player_id=0&app_id=58479',
+    text: '“El Método Piernas Ligeras combina nutrición, hierbas naturales y ejercicios suaves para drenar líquidos y reducir la inflamación. En solo 14 días, cientos de mujeres notaron piernas más livianas, firmes y deshinchadas.”',
+    buttonText: 'Continuar',
+  },
+  8: {
     type: 'question',
     question: '¿Notas alguno de los siguientes signos en tus piernas?',
     options: [
@@ -84,7 +113,7 @@ export const quizPhases: { [key: number]: QuizPhaseData } = {
       { value: 'none', label: 'Ninguno de los anteriores' },
     ],
   },
-  6: {
+  9: {
     type: 'question',
     question: '',
     subQuestion: '1️⃣ ¿Hace cuánto tiempo convives con hinchazón o pesadez?',
@@ -102,13 +131,13 @@ export const quizPhases: { [key: number]: QuizPhaseData } = {
         { value: 'intolerances', label: 'Tengo intolerancias o alergias' },
     ]
   },
-  7: {
+  10: {
     type: 'video',
-    videoUrl: 'https://player.vimeo.com/video/1127034157?badge=0&autopause=0&player_id=0&app_id=58479',
-    text: '“El Método Piernas Ligeras combina nutrición, hierbas naturales y ejercicios suaves para drenar líquidos y reducir la inflamación. En solo 14 días, cientos de mujeres notaron piernas más livianas, firmes y deshinchadas.”',
+    videoUrl: 'https://player.vimeo.com/video/1127034270?badge=0&autopause=0&player_id=0&app_id=58479',
+    text: '“Soy la Dra. Camila Navarro, especialista en desinflamación. Muchas mujeres viven con piernas hinchadas sin saber la causa. Realiza este pequeño test y descubre tu nivel de inflamación y cómo eliminarlo de manera natural.”',
     buttonText: 'Continuar',
   },
-  8: {
+  11: {
     type: 'question',
     question: 'Si pudieras ver resultados visibles en 14 días, ¿qué sería lo que más te motivaría?',
     options: [
@@ -118,13 +147,13 @@ export const quizPhases: { [key: number]: QuizPhaseData } = {
       { value: 'confidence', label: 'Recuperar mi confianza' },
     ],
   },
-  9: {
+  12: {
     type: 'analysis',
     icon: TestTube2,
     text: '🧪 <b>Analizando tus respuestas...</b><br/>Estamos procesando tu información para generar tu diagnóstico personalizado. Esto puede tardar unos segundos.',
     buttonText: 'Ver resultados',
   },
-  10: {
+  13: {
     type: 'urgency',
     icon: AlertTriangle,
     text: '<b>¡Atención! Tu diagnóstico muestra señales de riesgo.</b><br/>No actuar a tiempo puede llevar a que tus piernas se vean así. Es crucial resolver la inflamación ahora mismo para evitar consecuencias permanentes.',
@@ -137,7 +166,7 @@ export const quizPhases: { [key: number]: QuizPhaseData } = {
         { label: 'Riesgo de Lipedema', value: 95, color: 'bg-red-600' }
     ]
   },
-  11: {
+  14: {
     type: 'question',
     question: '¿Quieres acceder a un plan para reducir la hinchazón y la inflamación causadas por el lipedema en 14 días?',
     subText: 'En tan solo 14 días, podrás empezar a ver cómo disminuye la hinchazón y cómo tus medidas se reducen, sin dolor, medicamentos ni cirugía.',
@@ -146,7 +175,7 @@ export const quizPhases: { [key: number]: QuizPhaseData } = {
       { value: 'no', label: 'No, gracias' },
     ],
   },
-  12: {
+  15: {
     type: 'question',
     question: '¿Estás lista para dejar atrás la pesadez y el dolor en tus piernas?',
     options: [
@@ -154,7 +183,7 @@ export const quizPhases: { [key: number]: QuizPhaseData } = {
       { value: 'thinking', label: 'Aún lo estoy pensando' },
     ],
   },
-  13: {
+  16: {
     type: 'question',
     question: 'Si existiera un método natural y seguro que elimine la hinchazón sin medicamentos ni drenajes, ¿lo probarías?',
     options: [
@@ -162,7 +191,7 @@ export const quizPhases: { [key: number]: QuizPhaseData } = {
       { value: 'later', label: 'Tal vez más adelante' },
     ],
   },
-  14: {
+  17: {
     type: 'social_proof',
     testimonials: [
       '“En una semana ya veía mis piernas más livianas.” – Paula, 41 años',
@@ -171,7 +200,7 @@ export const quizPhases: { [key: number]: QuizPhaseData } = {
     ],
     buttonText: '¡Sí, quiero ver los mismos resultados!',
   },
-  15: {
+  18: {
     type: 'final',
     imageUrl: 'https://energiavital.shop/images/mock.jpg',
     imageAlt: 'Mockup del programa Piernas Ligeras',
