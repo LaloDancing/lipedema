@@ -1,4 +1,4 @@
-import { FileText, Leaf, Bike, BedDouble, Gift, BookOpenText, Users, ShieldCheck, BadgeAlert, TestTube2, Check } from "lucide-react";
+import { FileText, Leaf, Bike, BedDouble, Gift, BookOpenText, Users, ShieldCheck, BadgeAlert, TestTube2, Check, AlertTriangle } from "lucide-react";
 
 type QuizOption = {
   value: string;
@@ -17,7 +17,7 @@ type FinalCard = {
 }
 
 type QuizPhaseData = {
-  type: 'intro' | 'question' | 'video' | 'analysis' | 'social_proof' | 'final';
+  type: 'intro' | 'question' | 'video' | 'analysis' | 'social_proof' | 'final' | 'urgency';
   question?: string;
   subQuestion?: string;
   subQuestion2?: string;
@@ -31,6 +31,8 @@ type QuizPhaseData = {
   cards?: FinalCard[];
   paymentUrl?: string;
   subText?: string;
+  imageUrl?: string;
+  imageAlt?: string;
 };
 
 export const quizPhases: { [key: number]: QuizPhaseData } = {
@@ -116,6 +118,14 @@ export const quizPhases: { [key: number]: QuizPhaseData } = {
     buttonText: 'Ver resultados',
   },
   10: {
+    type: 'urgency',
+    icon: AlertTriangle,
+    text: '<b>¡Atención! Tu riesgo de desarrollar Lipedema es alto.</b><br/>No actuar a tiempo puede llevar a que tus piernas se vean así. Es crucial resolver la inflamación ahora mismo para evitar consecuencias permanentes.',
+    imageUrl: 'https://energiavital.shop/images/lipedema.jpg',
+    imageAlt: 'Piernas con lipedema avanzado',
+    buttonText: 'Entendido, quiero solucionarlo',
+  },
+  11: {
     type: 'question',
     question: '¿Estás lista para dejar atrás la pesadez y el dolor en tus piernas?',
     options: [
@@ -123,7 +133,7 @@ export const quizPhases: { [key: number]: QuizPhaseData } = {
       { value: 'thinking', label: 'Aún lo estoy pensando' },
     ],
   },
-  11: {
+  12: {
     type: 'question',
     question: 'Si existiera un método natural y seguro que elimine la hinchazón sin medicamentos ni drenajes, ¿lo probarías?',
     options: [
@@ -131,7 +141,7 @@ export const quizPhases: { [key: number]: QuizPhaseData } = {
       { value: 'later', label: 'Tal vez más adelante' },
     ],
   },
-  12: {
+  13: {
     type: 'social_proof',
     testimonials: [
       '“En una semana ya veía mis piernas más livianas.” – Paula, 41 años',
@@ -140,7 +150,7 @@ export const quizPhases: { [key: number]: QuizPhaseData } = {
     ],
     buttonText: 'Continuar',
   },
-  13: {
+  14: {
     type: 'final',
     cards: [
       {

@@ -121,6 +121,27 @@ export function QuizPhase({ step, onNext, onStart }: QuizPhaseProps) {
           </div>
         );
 
+      case 'urgency':
+        return (
+          <div className="flex flex-col items-center text-center max-w-lg mx-auto">
+            {phaseData.icon && <phaseData.icon className="w-12 h-12 md:w-16 md:h-16 text-destructive mb-4" />}
+             <div className="w-full bg-destructive/10 border border-destructive/20 rounded-lg p-4 mb-6">
+                <div className="text-destructive text-lg font-bold">95%</div>
+                <div className="h-2.5 w-full bg-destructive/20 rounded-full mt-2">
+                    <div className="bg-destructive h-2.5 rounded-full" style={{width: '95%'}}></div>
+                </div>
+                <div className="text-destructive/80 text-sm mt-2">Probabilidad de riesgo</div>
+            </div>
+            <p className="text-base md:text-lg mb-6" dangerouslySetInnerHTML={{ __html: phaseData.text ?? ''}}></p>
+            {phaseData.imageUrl && (
+              <Image src={phaseData.imageUrl} alt={phaseData.imageAlt || ""} width={400} height={300} className="rounded-lg shadow-lg object-cover w-full h-auto mb-6" />
+            )}
+            <Button onClick={onNext} size="lg" variant="destructive" className="rounded-full shadow-lg px-8 py-5 text-lg md:px-10 md:py-6 md:text-xl font-semibold">
+              {phaseData.buttonText}
+            </Button>
+          </div>
+        );
+
       case 'social_proof':
         const images = PlaceHolderImages.filter(img => img.id.startsWith('antes'));
         return (
