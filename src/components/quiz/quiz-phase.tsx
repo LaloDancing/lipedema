@@ -60,10 +60,10 @@ export function QuizPhase({ step, onNext, onStart }: QuizPhaseProps) {
                   className="mb-8"
                 />
               )}
-              <Card className="w-full bg-primary/5 border-primary/20 p-6 rounded-xl mb-10">
+              <Card className="w-full bg-primary/5 border-2 border-primary/20 p-6 rounded-xl mb-10 shadow-lg">
                 <p className="text-lg md:text-xl text-primary-foreground/90 leading-relaxed">{phaseData.text}</p>
               </Card>
-              <Button onClick={onStart} size="lg" className="rounded-full shadow-lg px-8 py-5 text-lg md:px-10 md:py-6 md:text-xl font-semibold transform hover:scale-105 transition-transform duration-300">
+              <Button onClick={onStart} size="lg" className="rounded-full shadow-lg px-8 py-5 text-lg md:px-10 md:py-6 md:text-xl font-semibold text-white transform hover:scale-105 transition-transform duration-300">
                 {phaseData.buttonText}
               </Button>
             </CardContent>
