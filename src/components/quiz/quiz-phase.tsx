@@ -38,22 +38,24 @@ export function QuizPhase({ step, onNext, onStart }: QuizPhaseProps) {
       case 'intro':
         const logoImage = PlaceHolderImages.find(img => img.id === 'logo');
         return (
-          <div className="flex flex-col items-center text-center max-w-lg mx-auto">
-            {logoImage && (
-              <Image
-                src={logoImage.imageUrl}
-                alt={logoImage.description}
-                width={180}
-                height={60}
-                data-ai-hint={logoImage.imageHint}
-                className="mb-8"
-              />
-            )}
-            <p className="text-base md:text-lg mb-8">{phaseData.text}</p>
-            <Button onClick={onStart} size="lg" className="rounded-full shadow-lg px-8 py-5 text-lg md:px-10 md:py-6 md:text-xl font-semibold">
-              {phaseData.buttonText}
-            </Button>
-          </div>
+          <Card className="w-full max-w-xl mx-auto shadow-2xl bg-white dark:bg-card rounded-2xl overflow-hidden">
+            <CardContent className="p-6 md:p-10 flex flex-col items-center text-center">
+              {logoImage && (
+                <Image
+                  src={logoImage.imageUrl}
+                  alt={logoImage.description}
+                  width={180}
+                  height={60}
+                  data-ai-hint={logoImage.imageHint}
+                  className="mb-6"
+                />
+              )}
+              <p className="text-base md:text-lg mb-8 text-foreground/80">{phaseData.text}</p>
+              <Button onClick={onStart} size="lg" className="rounded-full shadow-lg px-8 py-5 text-lg md:px-10 md:py-6 md:text-xl font-semibold transform hover:scale-105 transition-transform duration-300">
+                {phaseData.buttonText}
+              </Button>
+            </CardContent>
+          </Card>
         );
 
       case 'question':
