@@ -9,19 +9,19 @@
     {
       "id": "antes1",
       "description": "Before and after result 1",
-      "imageUrl": "https://picsum.photos/seed/antes1/300/400",
+      "imageUrl": "https://energiavital.shop/images/antes1.jpg",
       "imageHint": "legs results"
     },
     {
       "id": "antes2",
       "description": "Before and after result 2",
-      "imageUrl": "https://picsum.photos/seed/antes2/300/400",
+      "imageUrl": "https://energiavital.shop/images/antes2.jpg",
       "imageHint": "legs results"
     },
     {
       "id": "antes3",
       "description": "Before and after result 3",
-      "imageUrl": "https://picsum.photos/seed/antes3/300/400",
+      "imageUrl": "https://energiavital.shop/images/antes3.jpg",
       "imageHint": "legs results"
     }
   ]
