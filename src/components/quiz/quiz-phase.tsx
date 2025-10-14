@@ -38,7 +38,7 @@ export function QuizPhase({ step, onNext, onStart }: QuizPhaseProps) {
       case 'intro':
         const logoImage = PlaceHolderImages.find(img => img.id === 'logo');
         return (
-          <Card className="w-full max-w-xl mx-auto shadow-2xl bg-white dark:bg-card rounded-2xl overflow-hidden">
+          <Card className="w-full max-w-xl mx-auto shadow-2xl bg-white dark:bg-card rounded-2xl overflow-hidden border-0">
             <CardContent className="p-6 md:p-10 flex flex-col items-center text-center">
               {logoImage && (
                 <Image
@@ -180,3 +180,5 @@ export function QuizPhase({ step, onNext, onStart }: QuizPhaseProps) {
 
   return <div className="w-full">{renderContent()}</div>;
 }
+
+    
