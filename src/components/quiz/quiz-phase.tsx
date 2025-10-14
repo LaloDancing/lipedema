@@ -20,16 +20,33 @@ type QuizPhaseProps = {
 
 export function QuizPhase({ step, onNext, onStart }: QuizPhaseProps) {
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
+  const [showVideoButton, setShowVideoButton] = useState(false);
   const phaseData = quizPhases[step];
 
   useEffect(() => {
-    if (phaseData?.type === 'analysis') {
+    setSelectedOption(null);
+    setShowVideoButton(false);
+  
+    const currentPhase = quizPhases[step];
+    if (currentPhase?.type === 'analysis') {
       const timer = setTimeout(() => {
         onNext();
       }, 5000);
       return () => clearTimeout(timer);
     }
-  }, [phaseData, onNext]);
+
+    if (currentPhase?.type === 'video' && currentPhase.videoDuration) {
+        const buttonDelay = (currentPhase.videoDuration - 15) * 1000;
+        if (buttonDelay > 0) {
+            const timer = setTimeout(() => {
+                setShowVideoButton(true);
+            }, buttonDelay);
+            return () => clearTimeout(timer);
+        } else {
+             setShowVideoButton(true);
+        }
+    }
+  }, [step, onNext]);
 
   if (!phaseData) {
     return <div>Fase no encontrada.</div>;
@@ -40,7 +57,6 @@ export function QuizPhase({ step, onNext, onStart }: QuizPhaseProps) {
       // Optional: show a message to select an option
       return;
     }
-    setSelectedOption(null);
     onNext();
   };
 
@@ -133,16 +149,18 @@ export function QuizPhase({ step, onNext, onStart }: QuizPhaseProps) {
       case 'video':
         return (
           <div className="flex flex-col items-center text-center max-w-lg mx-auto">
-            {phaseData.icon && <phaseData.icon className="w-12 h-12 md:w-16 md:h-16 text-primary mb-6" />}
+            <p className="text-sm text-muted-foreground mb-2">Haz clic en el botón de play para ver el video</p>
             {phaseData.videoUrl && (
                 <div className="w-full max-w-md mx-auto aspect-square mb-6 overflow-hidden rounded-lg shadow-2xl">
                     <iframe src={phaseData.videoUrl} frameBorder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerPolicy="strict-origin-when-cross-origin" className="w-full h-full"></iframe>
                 </div>
             )}
             <p className="text-base md:text-lg mb-8" dangerouslySetInnerHTML={{ __html: phaseData.text ?? ''}}></p>
-            <Button onClick={onNext} size="lg" className="rounded-full shadow-lg px-8 py-5 text-lg md:px-10 md:py-6 md:text-xl font-semibold">
-              {phaseData.buttonText}
-            </Button>
+            {showVideoButton && (
+                <Button onClick={onNext} size="lg" className="rounded-full shadow-lg px-8 py-5 text-lg md:px-10 md:py-6 md:text-xl font-semibold animate-fade-in">
+                {phaseData.buttonText}
+                </Button>
+            )}
           </div>
         );
 
