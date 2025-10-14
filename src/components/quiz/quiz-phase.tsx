@@ -178,7 +178,7 @@ export function QuizPhase({ step, onNext, onStart }: QuizPhaseProps) {
              <div className="container mx-auto px-4 flex flex-col items-center text-center">
                 <h2 className="text-3xl md:text-4xl font-bold mb-4 text-black">Resultados Reales de Mujeres Reales</h2>
                 <p className="text-lg md:text-xl text-muted-foreground mb-10 md:mb-12 max-w-3xl">Cientos de mujeres ya han transformado sus piernas y sus vidas con el Método Piernas Ligeras.</p>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 md:gap-8 mb-10 md:mb-12 w-full max-w-5xl">
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 mb-10 md:mb-12 w-full max-w-5xl">
                     {images.map((img, index) => (
                         <Card key={img.id} className="bg-card border-border shadow-xl overflow-hidden transform hover:scale-105 transition-transform duration-300">
                            <Image src={img.imageUrl} alt={img.description} width={300} height={400} data-ai-hint={img.imageHint} className="object-cover w-full h-64" />
@@ -205,6 +205,7 @@ export function QuizPhase({ step, onNext, onStart }: QuizPhaseProps) {
                     <span className="line-through opacity-70 mr-3">USD 40</span>
                     <span>USD 9.90</span>
                 </p>
+                 <p className="text-xs mt-1">(o lo equivalente en tu moneda local)</p>
             </div>
              {phaseData.imageUrl && (
               <Image src={phaseData.imageUrl} alt={phaseData.imageAlt || ""} width={500} height={400} className="rounded-lg shadow-2xl object-contain w-full max-w-md h-auto mb-8" />
