@@ -1,3 +1,4 @@
+
 "use client";
 
 import Image from "next/image";
@@ -173,9 +174,9 @@ export function QuizPhase({ step, onNext, onStart }: QuizPhaseProps) {
       case 'social_proof':
         const images = PlaceHolderImages.filter(img => img.id.startsWith('antes'));
         return (
-           <div className="w-full bg-background text-foreground py-12 md:py-20">
+           <div className="w-full bg-white text-foreground py-12 md:py-20">
              <div className="container mx-auto px-4 flex flex-col items-center text-center">
-                <h2 className="text-3xl md:text-4xl font-bold mb-4">Resultados Reales de Mujeres Reales</h2>
+                <h2 className="text-3xl md:text-4xl font-bold mb-4 text-black">Resultados Reales de Mujeres Reales</h2>
                 <p className="text-lg md:text-xl text-muted-foreground mb-10 md:mb-12 max-w-3xl">Cientos de mujeres ya han transformado sus piernas y sus vidas con el Método Piernas Ligeras.</p>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 md:gap-8 mb-10 md:mb-12 w-full max-w-5xl">
                     {images.map((img, index) => (
@@ -198,22 +199,22 @@ export function QuizPhase({ step, onNext, onStart }: QuizPhaseProps) {
         return (
           <div className="flex flex-col items-center text-center max-w-4xl mx-auto p-4">
              {phaseData.imageUrl && (
-              <Image src={phaseData.imageUrl} alt={phaseData.imageAlt || ""} width={500} height={400} className="rounded-lg shadow-2xl object-contain w-full max-w-lg h-auto mb-8" />
+              <Image src={phaseData.imageUrl} alt={phaseData.imageAlt || ""} width={500} height={400} className="rounded-lg shadow-2xl object-contain w-full max-w-md h-auto mb-8" />
             )}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8 w-full">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 mb-8 w-full">
               {phaseData.cards?.map((card, index) => (
                 <Card key={index} className="bg-primary text-white p-4 flex flex-col shadow-2xl rounded-xl">
                   <CardHeader>
-                    <CardTitle className="flex items-center gap-2 text-lg md:text-xl text-white">
-                      {card.icon && <card.icon className="w-6 h-6 md:w-8 md:h-8" />}
+                    <CardTitle className="flex items-center gap-2 text-lg text-white">
+                      {card.icon && <card.icon className="w-6 h-6" />}
                       {card.title}
                     </CardTitle>
                   </CardHeader>
                   <CardContent className="flex-grow">
-                    <ul className="space-y-3 text-left text-sm md:text-base text-white/90">
+                    <ul className="space-y-3 text-left text-sm text-white/90">
                       {card.items.map((item, i) => (
                         <li key={i} className="flex items-start gap-3">
-                          {item.icon ? <item.icon className="w-5 h-5 mt-1 text-green-300" /> : <Check className="w-5 h-5 mt-1 text-green-300"/>}
+                          {item.icon ? <item.icon className="w-5 h-5 mt-0.5 text-green-300" /> : <Check className="w-5 h-5 mt-0.5 text-green-300"/>}
                           <span dangerouslySetInnerHTML={{__html: item.text}}></span>
                         </li>
                       ))}
@@ -222,12 +223,12 @@ export function QuizPhase({ step, onNext, onStart }: QuizPhaseProps) {
                 </Card>
               ))}
             </div>
-            <Button asChild size="lg" className="rounded-full shadow-lg px-6 py-6 text-lg md:px-10 md:py-8 md:text-2xl font-bold w-full max-w-md animate-pulse">
+            <Button asChild size="lg" className="rounded-full shadow-lg px-6 py-6 text-xl md:text-2xl font-bold w-full max-w-md animate-pulse">
                 <a href={phaseData.paymentUrl} target="_blank" rel="noopener noreferrer">
                     {phaseData.buttonText} <ArrowRight className="ml-2" />
                 </a>
             </Button>
-            <p className="mt-6 text-muted-foreground text-sm md:text-base">{phaseData.subText}</p>
+            <p className="mt-6 text-muted-foreground text-sm">{phaseData.subText}</p>
           </div>
         );
 
@@ -238,3 +239,5 @@ export function QuizPhase({ step, onNext, onStart }: QuizPhaseProps) {
 
   return <div className="w-full">{renderContent()}</div>;
 }
+
+    
