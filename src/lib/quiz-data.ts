@@ -100,7 +100,7 @@ export const quizPhases: { [key: number]: QuizPhaseData } = {
   7: {
     type: 'video',
     videoUrl: 'https://player.vimeo.com/video/1127034157?badge=0&autopause=0&player_id=0&app_id=58479',
-    text: '“El Método Piernas Ligeras combina nutrición, hierbas naturales y ejercicios suaves para drenar líquidos y reducir la inflamación. En solo 14 días, cientos de mujeres notaron piernas más livianas, firmes y deshinchadas.”',
+    text: '“Soy la Dra. Camila Navarro, especialista en desinflamación. Muchas mujeres viven con piernas hinchadas sin saber la causa. Realiza este pequeño test y descubre tu nivel de inflamación y cómo eliminarlo de manera natural.”',
     buttonText: 'Continuar',
   },
   8: {
@@ -134,7 +134,7 @@ export const quizPhases: { [key: number]: QuizPhaseData } = {
   10: {
     type: 'video',
     videoUrl: 'https://player.vimeo.com/video/1127034270?badge=0&autopause=0&player_id=0&app_id=58479',
-    text: '“Soy la Dra. Camila Navarro, especialista en desinflamación. Muchas mujeres viven con piernas hinchadas sin saber la causa. Realiza este pequeño test y descubre tu nivel de inflamación y cómo eliminarlo de manera natural.”',
+    text: '“El Método Piernas Ligeras combina nutrición, hierbas naturales y ejercicios suaves para drenar líquidos y reducir la inflamación. En solo 14 días, cientos de mujeres notaron piernas más livianas, firmes y deshinchadas.”',
     buttonText: 'Continuar',
   },
   11: {
