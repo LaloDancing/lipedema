@@ -39,7 +39,7 @@ export function QuizPhase({ step, onNext, onStart }: QuizPhaseProps) {
         const logoImage = PlaceHolderImages.find(img => img.id === 'logo');
         return (
           <Card className="w-full max-w-xl mx-auto shadow-2xl bg-white dark:bg-card rounded-2xl overflow-hidden border-0">
-            <CardContent className="p-6 md:p-10 flex flex-col items-center text-center">
+            <CardContent className="p-8 md:p-12 flex flex-col items-center text-center">
               {logoImage && (
                 <Image
                   src={logoImage.imageUrl}
@@ -47,10 +47,10 @@ export function QuizPhase({ step, onNext, onStart }: QuizPhaseProps) {
                   width={180}
                   height={60}
                   data-ai-hint={logoImage.imageHint}
-                  className="mb-6"
+                  className="mb-8"
                 />
               )}
-              <p className="text-base md:text-lg mb-8 text-foreground/80">{phaseData.text}</p>
+              <p className="text-lg md:text-xl mb-10 text-foreground/80 leading-relaxed">{phaseData.text}</p>
               <Button onClick={onStart} size="lg" className="rounded-full shadow-lg px-8 py-5 text-lg md:px-10 md:py-6 md:text-xl font-semibold transform hover:scale-105 transition-transform duration-300">
                 {phaseData.buttonText}
               </Button>
@@ -180,5 +180,3 @@ export function QuizPhase({ step, onNext, onStart }: QuizPhaseProps) {
 
   return <div className="w-full">{renderContent()}</div>;
 }
-
-  
