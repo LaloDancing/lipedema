@@ -173,16 +173,16 @@ export function QuizPhase({ step, onNext, onStart }: QuizPhaseProps) {
       case 'social_proof':
         const images = PlaceHolderImages.filter(img => img.id.startsWith('antes'));
         return (
-           <div className="w-full bg-slate-900 text-white py-12 md:py-20">
+           <div className="w-full bg-background text-foreground py-12 md:py-20">
              <div className="container mx-auto px-4 flex flex-col items-center text-center">
                 <h2 className="text-3xl md:text-4xl font-bold mb-4">Resultados Reales de Mujeres Reales</h2>
-                <p className="text-lg md:text-xl text-slate-300 mb-10 md:mb-12 max-w-3xl">Cientos de mujeres ya han transformado sus piernas y sus vidas con el Método Piernas Ligeras.</p>
+                <p className="text-lg md:text-xl text-muted-foreground mb-10 md:mb-12 max-w-3xl">Cientos de mujeres ya han transformado sus piernas y sus vidas con el Método Piernas Ligeras.</p>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 md:gap-8 mb-10 md:mb-12 w-full max-w-5xl">
                     {images.map((img, index) => (
-                        <Card key={img.id} className="bg-slate-800 border-slate-700 shadow-xl overflow-hidden transform hover:scale-105 transition-transform duration-300">
+                        <Card key={img.id} className="bg-card border-border shadow-xl overflow-hidden transform hover:scale-105 transition-transform duration-300">
                            <Image src={img.imageUrl} alt={img.description} width={300} height={400} data-ai-hint={img.imageHint} className="object-cover w-full h-64" />
                             <CardContent className="p-4">
-                                <p className="mt-2 text-center italic text-slate-400 text-sm md:text-base">"{phaseData.testimonials?.[index]}"</p>
+                                <p className="mt-2 text-center italic text-muted-foreground text-sm md:text-base">"{phaseData.testimonials?.[index]}"</p>
                             </CardContent>
                         </Card>
                     ))}
@@ -196,18 +196,21 @@ export function QuizPhase({ step, onNext, onStart }: QuizPhaseProps) {
       
       case 'final':
         return (
-          <div className="flex flex-col items-center text-center max-w-3xl mx-auto">
+          <div className="flex flex-col items-center text-center max-w-4xl mx-auto p-4">
+             {phaseData.imageUrl && (
+              <Image src={phaseData.imageUrl} alt={phaseData.imageAlt || ""} width={500} height={400} className="rounded-lg shadow-2xl object-contain w-full max-w-lg h-auto mb-8" />
+            )}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8 w-full">
               {phaseData.cards?.map((card, index) => (
-                <Card key={index} className="bg-primary text-primary-foreground p-4 flex flex-col shadow-2xl">
+                <Card key={index} className="bg-primary text-white p-4 flex flex-col shadow-2xl rounded-xl">
                   <CardHeader>
-                    <CardTitle className="flex items-center gap-2 text-lg md:text-xl">
+                    <CardTitle className="flex items-center gap-2 text-lg md:text-xl text-white">
                       {card.icon && <card.icon className="w-6 h-6 md:w-8 md:h-8" />}
                       {card.title}
                     </CardTitle>
                   </CardHeader>
                   <CardContent className="flex-grow">
-                    <ul className="space-y-3 text-left text-sm md:text-base">
+                    <ul className="space-y-3 text-left text-sm md:text-base text-white/90">
                       {card.items.map((item, i) => (
                         <li key={i} className="flex items-start gap-3">
                           {item.icon ? <item.icon className="w-5 h-5 mt-1 text-green-300" /> : <Check className="w-5 h-5 mt-1 text-green-300"/>}
