@@ -198,6 +198,14 @@ export function QuizPhase({ step, onNext, onStart }: QuizPhaseProps) {
       case 'final':
         return (
           <div className="flex flex-col items-center text-center max-w-4xl mx-auto p-4">
+             <div className="w-full bg-destructive text-destructive-foreground p-4 rounded-lg mb-8 text-center shadow-lg">
+                <h3 className="text-lg md:text-xl font-bold uppercase">¡Oferta por tiempo limitado!</h3>
+                <p className="text-base md:text-lg">Aprovecha un <strong>75% de descuento</strong> solo por esta semana</p>
+                <p className="text-2xl md:text-3xl font-bold mt-2">
+                    <span className="line-through opacity-70 mr-3">USD 40</span>
+                    <span>USD 9.90</span>
+                </p>
+            </div>
              {phaseData.imageUrl && (
               <Image src={phaseData.imageUrl} alt={phaseData.imageAlt || ""} width={500} height={400} className="rounded-lg shadow-2xl object-contain w-full max-w-md h-auto mb-8" />
             )}
@@ -239,5 +247,7 @@ export function QuizPhase({ step, onNext, onStart }: QuizPhaseProps) {
 
   return <div className="w-full">{renderContent()}</div>;
 }
+
+    
 
     
