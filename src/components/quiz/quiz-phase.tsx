@@ -173,18 +173,24 @@ export function QuizPhase({ step, onNext, onStart }: QuizPhaseProps) {
       case 'social_proof':
         const images = PlaceHolderImages.filter(img => img.id.startsWith('antes'));
         return (
-           <div className="flex flex-col items-center text-center max-w-2xl mx-auto">
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-6 mb-8">
+           <div className="w-full bg-slate-900 text-white py-12 md:py-20">
+             <div className="container mx-auto px-4 flex flex-col items-center text-center">
+                <h2 className="text-3xl md:text-4xl font-bold mb-4">Resultados Reales de Mujeres Reales</h2>
+                <p className="text-lg md:text-xl text-slate-300 mb-10 md:mb-12 max-w-3xl">Cientos de mujeres ya han transformado sus piernas y sus vidas con el Método Piernas Ligeras.</p>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 md:gap-8 mb-10 md:mb-12 w-full max-w-5xl">
                     {images.map((img, index) => (
-                        <div key={img.id} className="flex flex-col items-center">
-                            <Image src={img.imageUrl} alt={img.description} width={300} height={400} data-ai-hint={img.imageHint} className="rounded-lg shadow-lg object-cover w-full h-auto" />
-                            <p className="mt-4 text-center italic text-muted-foreground text-sm md:text-base">"{phaseData.testimonials?.[index]}"</p>
-                        </div>
+                        <Card key={img.id} className="bg-slate-800 border-slate-700 shadow-xl overflow-hidden transform hover:scale-105 transition-transform duration-300">
+                           <Image src={img.imageUrl} alt={img.description} width={300} height={400} data-ai-hint={img.imageHint} className="object-cover w-full h-64" />
+                            <CardContent className="p-4">
+                                <p className="mt-2 text-center italic text-slate-400 text-sm md:text-base">"{phaseData.testimonials?.[index]}"</p>
+                            </CardContent>
+                        </Card>
                     ))}
                 </div>
-                <Button onClick={onNext} size="lg" className="rounded-full shadow-lg px-8 py-5 text-lg md:px-10 md:py-6 md:text-xl font-semibold">
+                <Button onClick={onNext} size="lg" variant="destructive" className="rounded-full shadow-lg px-10 py-6 text-lg md:px-12 md:py-7 md:text-xl font-bold animate-pulse">
                     {phaseData.buttonText}
                 </Button>
+             </div>
            </div>
         );
       
