@@ -1,14 +1,15 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
-import { ArrowRight, Check } from "lucide-react";
+import { useState, useEffect } from "react";
+import { ArrowRight, Check, Loader2 } from "lucide-react";
 import { quizPhases } from "@/lib/quiz-data";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Button } from "@/components/ui/button";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Progress } from "@/components/ui/progress";
 
 type QuizPhaseProps = {
   step: number;
@@ -19,6 +20,15 @@ type QuizPhaseProps = {
 export function QuizPhase({ step, onNext, onStart }: QuizPhaseProps) {
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
   const phaseData = quizPhases[step];
+
+  useEffect(() => {
+    if (phaseData?.type === 'analysis') {
+      const timer = setTimeout(() => {
+        onNext();
+      }, 5000);
+      return () => clearTimeout(timer);
+    }
+  }, [phaseData, onNext]);
 
   if (!phaseData) {
     return <div>Fase no encontrada.</div>;
@@ -103,9 +113,20 @@ export function QuizPhase({ step, onNext, onStart }: QuizPhaseProps) {
             </Button>
           </div>
         );
+    
+      case 'analysis':
+         return (
+          <div className="flex flex-col items-center text-center max-w-lg mx-auto">
+            {phaseData.icon && <phaseData.icon className="w-12 h-12 md:w-16 md:h-16 text-primary mb-6 animate-spin" />}
+            <p className="text-base md:text-lg mb-8" dangerouslySetInnerHTML={{ __html: phaseData.text ?? ''}}></p>
+            <div className="flex items-center space-x-2 text-muted-foreground">
+                <Loader2 className="w-5 h-5 animate-spin" />
+                <span>Generando reporte...</span>
+            </div>
+          </div>
+        );
 
       case 'video':
-      case 'analysis':
         return (
           <div className="flex flex-col items-center text-center max-w-lg mx-auto">
             {phaseData.icon && <phaseData.icon className="w-12 h-12 md:w-16 md:h-16 text-primary mb-6" />}
@@ -125,12 +146,16 @@ export function QuizPhase({ step, onNext, onStart }: QuizPhaseProps) {
         return (
           <div className="flex flex-col items-center text-center max-w-lg mx-auto">
             {phaseData.icon && <phaseData.icon className="w-12 h-12 md:w-16 md:h-16 text-destructive mb-4" />}
-             <div className="w-full bg-destructive/10 border border-destructive/20 rounded-lg p-4 mb-6">
-                <div className="text-destructive text-lg font-bold">95%</div>
-                <div className="h-2.5 w-full bg-destructive/20 rounded-full mt-2">
-                    <div className="bg-destructive h-2.5 rounded-full" style={{width: '95%'}}></div>
-                </div>
-                <div className="text-destructive/80 text-sm mt-2">Probabilidad de riesgo</div>
+             <div className="w-full bg-destructive/5 border border-destructive/20 rounded-lg p-6 mb-6 space-y-4">
+                {phaseData.riskFactors?.map(factor => (
+                    <div key={factor.label}>
+                        <div className="flex justify-between items-center mb-1">
+                            <span className="text-sm font-medium text-foreground/80">{factor.label}</span>
+                            <span className={`text-sm font-bold ${factor.value > 90 ? 'text-red-600' : factor.value > 80 ? 'text-orange-500' : 'text-yellow-500'}`}>{factor.value}%</span>
+                        </div>
+                        <Progress value={factor.value} className="h-2.5 [&>div]:bg-destructive" />
+                    </div>
+                ))}
             </div>
             <p className="text-base md:text-lg mb-6" dangerouslySetInnerHTML={{ __html: phaseData.text ?? ''}}></p>
             {phaseData.imageUrl && (

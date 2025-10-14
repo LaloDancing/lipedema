@@ -16,6 +16,12 @@ type FinalCard = {
     items: CardItem[];
 }
 
+type RiskFactor = {
+    label: string;
+    value: number;
+    color: string;
+}
+
 type QuizPhaseData = {
   type: 'intro' | 'question' | 'video' | 'analysis' | 'social_proof' | 'final' | 'urgency';
   question?: string;
@@ -33,6 +39,7 @@ type QuizPhaseData = {
   subText?: string;
   imageUrl?: string;
   imageAlt?: string;
+  riskFactors?: RiskFactor[];
 };
 
 export const quizPhases: { [key: number]: QuizPhaseData } = {
@@ -114,16 +121,21 @@ export const quizPhases: { [key: number]: QuizPhaseData } = {
   9: {
     type: 'analysis',
     icon: TestTube2,
-    text: '🧪 <b>Analizando tus respuestas...</b><br/>Tu nivel de inflamación podría estar afectando tu circulación y tu bienestar diario. El Método Piernas Ligeras fue diseñado para ayudarte a reducir hinchazón, dolor y pesadez en solo 14 días.',
+    text: '🧪 <b>Analizando tus respuestas...</b><br/>Estamos procesando tu información para generar tu diagnóstico personalizado. Esto puede tardar unos segundos.',
     buttonText: 'Ver resultados',
   },
   10: {
     type: 'urgency',
     icon: AlertTriangle,
-    text: '<b>¡Atención! Tu riesgo de desarrollar Lipedema es alto.</b><br/>No actuar a tiempo puede llevar a que tus piernas se vean así. Es crucial resolver la inflamación ahora mismo para evitar consecuencias permanentes.',
+    text: '<b>¡Atención! Tu diagnóstico muestra señales de riesgo.</b><br/>No actuar a tiempo puede llevar a que tus piernas se vean así. Es crucial resolver la inflamación ahora mismo para evitar consecuencias permanentes.',
     imageUrl: 'https://energiavital.shop/images/lipedema.jpg',
     imageAlt: 'Piernas con lipedema avanzado',
     buttonText: 'Entendido, quiero solucionarlo',
+    riskFactors: [
+        { label: 'Retención de Líquidos', value: 85, color: 'bg-yellow-500' },
+        { label: 'Problemas Circulatorios', value: 78, color: 'bg-orange-500' },
+        { label: 'Riesgo de Lipedema', value: 95, color: 'bg-red-600' }
+    ]
   },
   11: {
     type: 'question',
