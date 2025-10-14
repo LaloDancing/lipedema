@@ -181,4 +181,4 @@ export function QuizPhase({ step, onNext, onStart }: QuizPhaseProps) {
   return <div className="w-full">{renderContent()}</div>;
 }
 
-    
+  
