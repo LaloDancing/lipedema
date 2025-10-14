@@ -43,14 +43,14 @@ export function QuizPhase({ step, onNext, onStart }: QuizPhaseProps) {
               <Image
                 src={logoImage.imageUrl}
                 alt={logoImage.description}
-                width={200}
-                height={67}
+                width={180}
+                height={60}
                 data-ai-hint={logoImage.imageHint}
                 className="mb-8"
               />
             )}
-            <p className="text-lg mb-8">{phaseData.text}</p>
-            <Button onClick={onStart} size="lg" className="rounded-full shadow-lg px-10 py-6 text-xl font-semibold">
+            <p className="text-base md:text-lg mb-8">{phaseData.text}</p>
+            <Button onClick={onStart} size="lg" className="rounded-full shadow-lg px-8 py-5 text-lg md:px-10 md:py-6 md:text-xl font-semibold">
               {phaseData.buttonText}
             </Button>
           </div>
@@ -59,44 +59,44 @@ export function QuizPhase({ step, onNext, onStart }: QuizPhaseProps) {
       case 'question':
         return (
           <div className="flex flex-col items-center text-center max-w-lg mx-auto">
-            <h1 className="text-2xl md:text-3xl font-bold mb-8">{phaseData.question}</h1>
-            {phaseData.subQuestion && <h2 className="text-xl font-bold mb-6">{phaseData.subQuestion}</h2>}
-            <RadioGroup onValueChange={setSelectedOption} value={selectedOption ?? ""} className="w-full space-y-4 mb-8">
+            <h1 className="text-xl md:text-3xl font-bold mb-8">{phaseData.question}</h1>
+            {phaseData.subQuestion && <h2 className="text-lg md:text-xl font-bold mb-6">{phaseData.subQuestion}</h2>}
+            <RadioGroup onValueChange={setSelectedOption} value={selectedOption ?? ""} className="w-full space-y-3 md:space-y-4 mb-8">
               {phaseData.options?.map((option) => (
                 <Label
                   key={option.value}
                   htmlFor={option.value}
-                  className={`flex items-center p-4 border-2 rounded-lg cursor-pointer transition-all duration-300 ${
+                  className={`flex items-center p-3 md:p-4 border-2 rounded-lg cursor-pointer transition-all duration-300 ${
                     selectedOption === option.value
                       ? 'bg-primary/10 border-primary shadow-md'
                       : 'border-border hover:border-primary/50'
                   }`}
                 >
-                  <RadioGroupItem value={option.value} id={option.value} className="mr-4" />
-                  <span className="text-base md:text-lg">{option.label}</span>
+                  <RadioGroupItem value={option.value} id={option.value} className="mr-3 md:mr-4" />
+                  <span className="text-sm md:text-lg text-left">{option.label}</span>
                 </Label>
               ))}
             </RadioGroup>
-            {phaseData.subQuestion2 && <h2 className="text-xl font-bold mb-6 mt-8">{phaseData.subQuestion2}</h2>}
+            {phaseData.subQuestion2 && <h2 className="text-lg md:text-xl font-bold mb-6 mt-8">{phaseData.subQuestion2}</h2>}
             {phaseData.options2 && (
-                 <RadioGroup onValueChange={setSelectedOption} value={selectedOption ?? ""} className="w-full space-y-4 mb-8">
+                 <RadioGroup onValueChange={setSelectedOption} value={selectedOption ?? ""} className="w-full space-y-3 md:space-y-4 mb-8">
                  {phaseData.options2?.map((option) => (
                    <Label
                      key={option.value}
                      htmlFor={option.value}
-                     className={`flex items-center p-4 border-2 rounded-lg cursor-pointer transition-all duration-300 ${
+                     className={`flex items-center p-3 md:p-4 border-2 rounded-lg cursor-pointer transition-all duration-300 ${
                        selectedOption === option.value
                          ? 'bg-primary/10 border-primary shadow-md'
                          : 'border-border hover:border-primary/50'
                      }`}
                    >
-                     <RadioGroupItem value={option.value} id={option.value} className="mr-4" />
-                     <span className="text-base md:text-lg">{option.label}</span>
+                     <RadioGroupItem value={option.value} id={option.value} className="mr-3 md:mr-4" />
+                     <span className="text-sm md:text-lg text-left">{option.label}</span>
                    </Label>
                  ))}
                </RadioGroup>
             )}
-            <Button onClick={handleNextClick} size="lg" className="rounded-full shadow-lg px-10 py-6 text-xl font-semibold">
+            <Button onClick={handleNextClick} size="lg" className="rounded-full shadow-lg px-8 py-5 text-lg md:px-10 md:py-6 md:text-xl font-semibold">
                Continuar <ArrowRight className="ml-2" />
             </Button>
           </div>
@@ -106,14 +106,14 @@ export function QuizPhase({ step, onNext, onStart }: QuizPhaseProps) {
       case 'analysis':
         return (
           <div className="flex flex-col items-center text-center max-w-lg mx-auto">
-            {phaseData.icon && <phaseData.icon className="w-16 h-16 text-primary mb-6" />}
+            {phaseData.icon && <phaseData.icon className="w-12 h-12 md:w-16 md:h-16 text-primary mb-6" />}
             {phaseData.videoUrl && (
                 <div className="w-full max-w-md mx-auto aspect-square mb-6 overflow-hidden rounded-lg shadow-2xl">
-                    <iframe src={phaseData.videoUrl} width="1080" height="1080" frameBorder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerPolicy="strict-origin-when-cross-origin" className="w-full h-full"></iframe>
+                    <iframe src={phaseData.videoUrl} frameBorder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerPolicy="strict-origin-when-cross-origin" className="w-full h-full"></iframe>
                 </div>
             )}
-            <p className="text-lg mb-8" dangerouslySetInnerHTML={{ __html: phaseData.text ?? ''}}></p>
-            <Button onClick={onNext} size="lg" className="rounded-full shadow-lg px-10 py-6 text-xl font-semibold">
+            <p className="text-base md:text-lg mb-8" dangerouslySetInnerHTML={{ __html: phaseData.text ?? ''}}></p>
+            <Button onClick={onNext} size="lg" className="rounded-full shadow-lg px-8 py-5 text-lg md:px-10 md:py-6 md:text-xl font-semibold">
               {phaseData.buttonText}
             </Button>
           </div>
@@ -127,11 +127,11 @@ export function QuizPhase({ step, onNext, onStart }: QuizPhaseProps) {
                     {images.map((img, index) => (
                         <div key={img.id} className="flex flex-col items-center">
                             <Image src={img.imageUrl} alt={img.description} width={300} height={400} data-ai-hint={img.imageHint} className="rounded-lg shadow-lg object-cover w-full h-auto" />
-                            <p className="mt-4 text-center italic text-muted-foreground">"{phaseData.testimonials?.[index]}"</p>
+                            <p className="mt-4 text-center italic text-muted-foreground text-sm md:text-base">"{phaseData.testimonials?.[index]}"</p>
                         </div>
                     ))}
                 </div>
-                <Button onClick={onNext} size="lg" className="rounded-full shadow-lg px-10 py-6 text-xl font-semibold">
+                <Button onClick={onNext} size="lg" className="rounded-full shadow-lg px-8 py-5 text-lg md:px-10 md:py-6 md:text-xl font-semibold">
                     {phaseData.buttonText}
                 </Button>
            </div>
@@ -144,13 +144,13 @@ export function QuizPhase({ step, onNext, onStart }: QuizPhaseProps) {
               {phaseData.cards?.map((card, index) => (
                 <Card key={index} className="bg-primary text-primary-foreground p-4 flex flex-col shadow-2xl">
                   <CardHeader>
-                    <CardTitle className="flex items-center gap-2 text-xl">
-                      {card.icon && <card.icon className="w-8 h-8" />}
+                    <CardTitle className="flex items-center gap-2 text-lg md:text-xl">
+                      {card.icon && <card.icon className="w-6 h-6 md:w-8 md:h-8" />}
                       {card.title}
                     </CardTitle>
                   </CardHeader>
                   <CardContent className="flex-grow">
-                    <ul className="space-y-3 text-left">
+                    <ul className="space-y-3 text-left text-sm md:text-base">
                       {card.items.map((item, i) => (
                         <li key={i} className="flex items-start gap-3">
                           {item.icon ? <item.icon className="w-5 h-5 mt-1 text-green-300" /> : <Check className="w-5 h-5 mt-1 text-green-300"/>}
@@ -162,12 +162,12 @@ export function QuizPhase({ step, onNext, onStart }: QuizPhaseProps) {
                 </Card>
               ))}
             </div>
-            <Button asChild size="lg" className="rounded-full shadow-lg px-10 py-8 text-2xl font-bold w-full max-w-md animate-pulse">
+            <Button asChild size="lg" className="rounded-full shadow-lg px-6 py-6 text-lg md:px-10 md:py-8 md:text-2xl font-bold w-full max-w-md animate-pulse">
                 <a href={phaseData.paymentUrl} target="_blank" rel="noopener noreferrer">
                     {phaseData.buttonText} <ArrowRight className="ml-2" />
                 </a>
             </Button>
-            <p className="mt-6 text-muted-foreground">{phaseData.subText}</p>
+            <p className="mt-6 text-muted-foreground text-sm md:text-base">{phaseData.subText}</p>
           </div>
         );
 
